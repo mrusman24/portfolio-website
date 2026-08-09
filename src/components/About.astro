@@ -1,0 +1,270 @@
+---
+---
+
+<section class="about section" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about__inner">
+      <!-- Image side -->
+      <div class="about__visual reveal">
+        <div class="about__image-wrapper">
+          <div class="about__image">
+            <img
+              src="/profile.png"
+              alt="Muhammad Usman — FullStack Developer based in Lahore, Pakistan"
+              width="320"
+              height="400"
+              loading="lazy"
+              decoding="async"
+              class="about__photo"
+            />
+          </div>
+
+          <!-- Experience badge -->
+          <div class="about__badge about__badge--exp">
+            <span class="about__badge-value">2+</span>
+            <span class="about__badge-label">Years Experience</span>
+          </div>
+
+          <!-- Projects badge -->
+          <div class="about__badge about__badge--projects">
+            <span class="about__badge-value">10+</span>
+            <span class="about__badge-label">Projects Done</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content side -->
+      <div class="about__content reveal">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title" id="about-heading">
+          Passionate Developer,<br />Problem Solver
+        </h2>
+        <div class="divider"></div>
+
+        <p class="about__text">
+          I'm <strong>Muhammad Usman</strong>, a passionate FullStack Developer and Software Engineering graduate
+          based in Lahore, Pakistan. I specialize in building modern, responsive, and high-performance
+          web applications that deliver exceptional user experiences.
+        </p>
+
+        <p class="about__text">
+          My journey in software development started with a deep curiosity about how things work on the web.
+          Over the years, I've honed my skills across the full stack — from crafting pixel-perfect
+          UIs with HTML, CSS, and React.js, to building robust backends with Node.js.
+        </p>
+
+        <p class="about__text">
+          I believe great software is built at the intersection of clean code, thoughtful design,
+          and continuous learning. I'm currently seeking opportunities where I can contribute to
+          impactful projects and grow as a developer.
+        </p>
+
+        <!-- Info grid -->
+        <div class="about__info">
+          <div class="about__info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="about__info-label">Name:</span>
+            <span class="about__info-value">Muhammad Usman</span>
+          </div>
+          <div class="about__info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="about__info-label">Location:</span>
+            <span class="about__info-value">Lahore, Pakistan</span>
+          </div>
+          <div class="about__info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.15a16 16 0 0 0 7.94 7.94l1.41-1.41a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 24 16.92z"/></svg>
+            <span class="about__info-label">Role:</span>
+            <span class="about__info-value">FullStack Developer</span>
+          </div>
+          <div class="about__info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="about__info-label">Availability:</span>
+            <span class="about__info-value about__info-value--available">Open to Work</span>
+          </div>
+        </div>
+
+        <div class="about__actions">
+          <a href="/contact" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Get In Touch
+          </a>
+          <a href="/resume" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CV
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-16);
+    align-items: center;
+  }
+
+  /* Visual */
+  .about__visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .about__image-wrapper {
+    position: relative;
+    width: 320px;
+  }
+
+  .about__image {
+    width: 320px;
+    height: 400px;
+    border-radius: var(--radius-3xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-2xl), var(--shadow-glow);
+    border: 2px solid var(--color-border);
+    position: relative;
+  }
+
+  .about__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .about__initials {
+    display: none;
+  }
+
+  /* Badges */
+  .about__badge {
+    position: absolute;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-3) var(--space-4);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(8px);
+  }
+
+  .about__badge--exp {
+    top: 30px;
+    right: -30px;
+  }
+
+  .about__badge--projects {
+    bottom: 50px;
+    left: -30px;
+  }
+
+  .about__badge-value {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-extrabold);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .about__badge-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+  }
+
+  /* Content */
+  .about__text {
+    font-size: var(--font-size-base);
+    color: var(--color-text-muted);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--space-5);
+  }
+
+  .about__text strong {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Info grid */
+  .about__info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-block: var(--space-6);
+    padding: var(--space-5);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .about__info-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+  }
+
+  .about__info-item svg {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .about__info-label {
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .about__info-value {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .about__info-value--available {
+    color: #10b981;
+  }
+
+  .about__actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .about__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-12);
+    }
+
+    .about__visual {
+      order: -1;
+    }
+
+    .about__image-wrapper {
+      margin-inline: auto;
+    }
+
+    .about__badge--exp { right: 0; }
+    .about__badge--projects { left: 0; }
+  }
+
+  @media (max-width: 480px) {
+    .about__image {
+      width: 260px;
+      height: 320px;
+    }
+
+    .about__image-wrapper { width: 260px; }
+    .about__info { grid-template-columns: 1fr; }
+    .about__actions { flex-direction: column; }
+    .about__badge { display: none; }
+  }
+</style>

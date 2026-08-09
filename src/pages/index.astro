@@ -1,17 +1,29 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Skills from '../components/Skills.astro';
+import Services from '../components/Services.astro';
+import Projects from '../components/Projects.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+  title="Muhammad Usman | FullStack Developer & Software Engineer"
+  description="Muhammad Usman is a passionate FullStack Developer based in Lahore, Pakistan. I build fast, responsive, and modern web applications using JavaScript, React.js, Astro, and Node.js."
+>
+  <Navbar />
+  <main id="main-content" tabindex="-1">
+    <Hero />
+    <About />
+    <Skills />
+    <Services />
+    <Projects />
+    <Testimonials />
+    <CTA />
+  </main>
+  <Footer />
+</Layout>

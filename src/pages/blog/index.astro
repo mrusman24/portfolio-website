@@ -1,0 +1,371 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import Footer from '../../components/Footer.astro';
+
+const allPosts = await getCollection('blog', ({ data }: { data: CollectionEntry<'blog'>['data'] }) => !data.draft);
+const sortedPosts = allPosts.sort(
+  (a: CollectionEntry<'blog'>, b: CollectionEntry<'blog'>) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['All', ...new Set(allPosts.map((p: CollectionEntry<'blog'>) => p.data.category))];
+---
+
+<Layout
+  title="Blog | Muhammad Usman"
+  description="Thoughts, tutorials, and insights on web development, JavaScript, React.js, Astro, CSS, and modern frontend engineering by Muhammad Usman."
+>
+  <Navbar />
+  <main id="main-content" tabindex="-1">
+    <!-- Page Header -->
+    <section class="blog-hero" aria-labelledby="blog-hero-heading">
+      <div class="blog-hero__bg" aria-hidden="true">
+        <div class="blog-hero__orb"></div>
+      </div>
+      <div class="container blog-hero__container">
+        <span class="section-tag">Writing & Insights</span>
+        <h1 class="blog-hero__title" id="blog-hero-heading">
+          Developer <span class="text-gradient">Blog</span>
+        </h1>
+        <p class="blog-hero__desc">
+          Sharing what I learn about web development, JavaScript, and modern frontend engineering.
+          Written for developers, by a developer.
+        </p>
+
+        <!-- Stats -->
+        <div class="blog-hero__stats">
+          <div class="blog-hero__stat">
+            <span class="blog-hero__stat-value">{sortedPosts.length}</span>
+            <span class="blog-hero__stat-label">Articles</span>
+          </div>
+          <div class="blog-hero__stat-divider" aria-hidden="true"></div>
+          <div class="blog-hero__stat">
+            <span class="blog-hero__stat-value">{categories.length - 1}</span>
+            <span class="blog-hero__stat-label">Topics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="blog-content section" aria-label="Blog posts">
+      <div class="container">
+        <!-- Category Filter -->
+        <div class="blog-filter" role="navigation" aria-label="Filter by category">
+          <div class="blog-filter__tabs" role="tablist" id="categoryFilter">
+            {categories.map((cat) => (
+              <button
+                class={`blog-filter__tab ${cat === 'All' ? 'active' : ''}`}
+                data-category={cat}
+                role="tab"
+                aria-selected={cat === 'All' ? 'true' : 'false'}
+                aria-controls="posts-grid"
+                type="button"
+              >
+                {cat}
+                {cat !== 'All' && (
+                  <span class="blog-filter__count">
+                    {allPosts.filter((p: CollectionEntry<'blog'>) => p.data.category === cat).length}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="blog-grid" id="posts-grid" role="tabpanel">
+          {sortedPosts.map((post: CollectionEntry<'blog'>, i: number) => (
+            <div
+              class="blog-grid__item reveal"
+              data-category={post.data.category}
+              style={`animation-delay: ${i * 80}ms`}
+            >
+              <BlogCard
+                title={post.data.title}
+                description={post.data.description}
+                slug={post.id}
+                pubDate={post.data.pubDate}
+                category={post.data.category}
+                readingTime={post.data.readingTime}
+                image={post.data.image}
+                featured={post.data.featured}
+              />
+            </div>
+          ))}
+        </div>
+
+        <!-- Empty state -->
+        <div class="blog-empty" id="blogEmpty" hidden aria-live="polite">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <p>No posts found in this category.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter / CTA -->
+    <section class="blog-cta section-sm" aria-labelledby="blog-cta-heading">
+      <div class="container">
+        <div class="blog-cta__inner reveal">
+          <div class="blog-cta__icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <h2 class="blog-cta__title" id="blog-cta-heading">Have a project in mind?</h2>
+            <p class="blog-cta__desc">Let's work together and build something amazing.</p>
+          </div>
+          <a href="/contact" class="btn btn-primary">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* Hero */
+  .blog-hero {
+    position: relative;
+    background: var(--gradient-hero);
+    padding-block: var(--space-24);
+    padding-top: calc(var(--nav-height) + var(--space-16));
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .blog-hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .blog-hero__orb {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.3), transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(60px);
+  }
+
+  .blog-hero__container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .blog-hero__title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: var(--font-weight-extrabold);
+    color: white;
+    margin-block: var(--space-4);
+  }
+
+  .blog-hero__desc {
+    font-size: var(--font-size-lg);
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+    margin-inline: auto;
+    margin-bottom: var(--space-8);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .blog-hero__stats {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-4) var(--space-8);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-2xl);
+    backdrop-filter: blur(8px);
+  }
+
+  .blog-hero__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .blog-hero__stat-value {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-extrabold);
+    color: white;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .blog-hero__stat-label {
+    font-size: var(--font-size-xs);
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .blog-hero__stat-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  /* Filter */
+  .blog-filter {
+    margin-bottom: var(--space-8);
+  }
+
+  .blog-filter__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .blog-filter__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .blog-filter__tab:hover,
+  .blog-filter__tab.active {
+    color: white;
+    background: var(--gradient-primary);
+    border-color: transparent;
+    box-shadow: var(--shadow-accent);
+  }
+
+  .blog-filter__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* Grid */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .blog-grid__item.hidden {
+    display: none;
+  }
+
+  /* Empty */
+  .blog-empty {
+    text-align: center;
+    padding: var(--space-16);
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  /* Blog CTA */
+  .blog-cta__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-10);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  .blog-cta__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-xl);
+    background: var(--color-accent-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .blog-cta__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-1);
+  }
+
+  .blog-cta__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  .blog-cta__inner .btn {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .blog-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .blog-grid { grid-template-columns: 1fr; }
+    .blog-cta__inner {
+      flex-direction: column;
+      text-align: center;
+    }
+    .blog-cta__inner .btn { margin-left: 0; }
+  }
+</style>
+
+<script>
+  // Category filter
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.blog-filter__tab');
+  const items = document.querySelectorAll<HTMLElement>('.blog-grid__item');
+  const emptyMsg = document.getElementById('blogEmpty');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const category = tab.dataset.category;
+
+      // Update active state
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      // Filter items
+      let visibleCount = 0;
+      items.forEach(item => {
+        const match = category === 'All' || item.dataset.category === category;
+        item.classList.toggle('hidden', !match);
+        if (match) visibleCount++;
+      });
+
+      // Show/hide empty
+      if (emptyMsg) {
+        emptyMsg.hidden = visibleCount > 0;
+      }
+    });
+  });
+</script>

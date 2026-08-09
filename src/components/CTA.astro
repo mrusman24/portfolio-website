@@ -1,0 +1,205 @@
+---
+---
+
+<section class="cta section-sm" id="cta" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta__inner reveal">
+      <!-- Background decoration -->
+      <div class="cta__bg" aria-hidden="true">
+        <div class="cta__bg-orb cta__bg-orb--1"></div>
+        <div class="cta__bg-orb cta__bg-orb--2"></div>
+      </div>
+
+      <div class="cta__content">
+        <span class="section-tag cta__tag">Ready to Start?</span>
+        <h2 class="cta__title" id="cta-heading">
+          Let's Build Something<br />
+          <span class="text-gradient">Amazing Together</span>
+        </h2>
+        <p class="cta__desc">
+          Have a project in mind or looking for a developer to join your team?
+          I'd love to hear from you. Let's create something great.
+        </p>
+
+        <div class="cta__actions">
+          <a href="/contact" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Contact Me
+          </a>
+          <a
+            href="https://github.com/muhammadusmandev"
+            class="btn btn-ghost btn-lg"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View GitHub profile"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub Profile
+          </a>
+        </div>
+
+        <!-- Social proof -->
+        <div class="cta__social-proof">
+          <div class="cta__avatars" aria-label="Recent clients">
+            {['SM', 'DC', 'FA'].map((initials, i) => (
+              <div
+                class="cta__client-avatar"
+                style={`z-index: ${3 - i}; margin-left: ${i > 0 ? '-12px' : '0'}`}
+                aria-hidden="true"
+              >
+                {initials}
+              </div>
+            ))}
+          </div>
+          <p class="cta__social-text">
+            Trusted by <strong>3+ clients</strong> — Let's make it your turn!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta__inner {
+    position: relative;
+    background: var(--gradient-hero);
+    border-radius: var(--radius-3xl);
+    padding: var(--space-20) var(--space-12);
+    text-align: center;
+    overflow: hidden;
+    box-shadow: var(--shadow-2xl), var(--shadow-glow);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+  }
+
+  .cta__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .cta__bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+  }
+
+  .cta__bg-orb--1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #4f46e5, transparent 70%);
+    top: -150px;
+    right: -100px;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .cta__bg-orb--2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #7c3aed, transparent 70%);
+    bottom: -100px;
+    left: -50px;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  .cta__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta__tag {
+    color: #a5b4fc;
+  }
+
+  .cta__tag::before {
+    background: #a5b4fc;
+  }
+
+  .cta__title {
+    font-size: clamp(1.75rem, 4vw, 3.5rem);
+    font-weight: var(--font-weight-extrabold);
+    color: white;
+    margin-bottom: var(--space-4);
+    line-height: var(--line-height-tight);
+  }
+
+  .cta__desc {
+    font-size: var(--font-size-lg);
+    color: rgba(255,255,255,0.7);
+    max-width: 540px;
+    margin-inline: auto;
+    margin-bottom: var(--space-8);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .cta__actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-8);
+  }
+
+  .cta__actions .btn-ghost {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  .cta__actions .btn-ghost:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: white;
+  }
+
+  /* Social proof */
+  .cta__social-proof {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .cta__avatars {
+    display: flex;
+    align-items: center;
+  }
+
+  .cta__client-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    border: 2px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: white;
+    font-family: var(--font-mono);
+  }
+
+  .cta__social-text {
+    font-size: var(--font-size-sm);
+    color: rgba(255,255,255,0.7);
+  }
+
+  .cta__social-text strong {
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    .cta__inner {
+      padding: var(--space-12) var(--space-6);
+    }
+
+    .cta__actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 280px;
+      margin-inline: auto;
+    }
+  }
+</style>

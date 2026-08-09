@@ -1,0 +1,190 @@
+---
+const testimonials = [
+  {
+    name: 'Sarah Mitchell',
+    role: 'Product Manager',
+    company: 'TechVentures Inc.',
+    avatar: 'SM',
+    avatarColor: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+    rating: 5,
+    text: 'Muhammad Usman delivered an outstanding web application that exceeded our expectations. His attention to detail, clean code, and ability to understand our requirements made the entire project seamless. I highly recommend him for any frontend development work.',
+  },
+  {
+    name: 'David Chen',
+    role: 'Startup Founder',
+    company: 'LaunchPad Solutions',
+    avatar: 'DC',
+    avatarColor: 'linear-gradient(135deg, #0ea5e9, #2563eb)',
+    rating: 5,
+    text: 'Working with Usman was a great experience. He built our landing page with exceptional speed and quality. The site is fast, beautiful, and converts really well. He communicated clearly throughout the project and delivered on time.',
+  },
+  {
+    name: 'Fatima Al-Rashid',
+    role: 'UI/UX Designer',
+    company: 'Creative Studio',
+    avatar: 'FA',
+    avatarColor: 'linear-gradient(135deg, #ec4899, #8b5cf6)',
+    rating: 5,
+    text: 'I collaborated with Muhammad Usman on a client project and was impressed by how accurately he translated our designs into pixel-perfect, responsive code. His understanding of CSS and responsive design principles is excellent.',
+  },
+];
+---
+
+<section class="testimonials section" id="testimonials" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-tag">Kind Words</span>
+      <h2 class="section-title" id="testimonials-heading">What Clients Say</h2>
+      <p class="section-desc">
+        Feedback from people I've had the pleasure of working with.
+      </p>
+    </header>
+
+    <div class="testimonials__grid">
+      {testimonials.map((t, i) => (
+        <article
+          class="testimonial-card reveal"
+          style={`animation-delay: ${i * 100}ms`}
+          aria-label={`Testimonial from ${t.name}`}
+        >
+          <!-- Quote icon -->
+          <div class="testimonial-card__quote" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+          </div>
+
+          <!-- Stars -->
+          <div class="testimonial-card__stars" aria-label={`${t.rating} out of 5 stars`}>
+            {Array.from({ length: t.rating }).map(() => (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            ))}
+          </div>
+
+          <blockquote class="testimonial-card__text">
+            "{t.text}"
+          </blockquote>
+
+          <!-- Author -->
+          <div class="testimonial-card__author">
+            <div
+              class="testimonial-card__avatar"
+              style={`background: ${t.avatarColor}`}
+              aria-hidden="true"
+            >
+              {t.avatar}
+            </div>
+            <div class="testimonial-card__info">
+              <cite class="testimonial-card__name">{t.name}</cite>
+              <p class="testimonial-card__role">{t.role}, {t.company}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    background: var(--color-bg-secondary);
+  }
+
+  .testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  /* Testimonial Card */
+  .testimonial-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .testimonial-card__quote {
+    color: var(--color-accent);
+    opacity: 0.3;
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-5);
+  }
+
+  .testimonial-card__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .testimonial-card__text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--line-height-relaxed);
+    font-style: normal;
+    flex: 1;
+  }
+
+  /* Author */
+  .testimonial-card__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .testimonial-card__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    color: white;
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+  }
+
+  .testimonial-card__name {
+    display: block;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    font-style: normal;
+  }
+
+  .testimonial-card__role {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-top: 2px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .testimonials__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .testimonials__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,285 @@
+---
+const skills = [
+  {
+    name: 'HTML5',
+    icon: '🌐',
+    level: 90,
+    category: 'Frontend',
+    color: '#e34f26',
+  },
+  {
+    name: 'CSS3',
+    icon: '🎨',
+    level: 85,
+    category: 'Frontend',
+    color: '#1572b6',
+  },
+  {
+    name: 'JavaScript',
+    icon: '⚡',
+    level: 80,
+    category: 'Language',
+    color: '#f7df1e',
+  },
+  {
+    name: 'React.js',
+    icon: '⚛️',
+    level: 78,
+    category: 'Frontend',
+    color: '#61dafb',
+  },
+  {
+    name: 'Astro JS',
+    icon: '🚀',
+    level: 75,
+    category: 'Framework',
+    color: '#ff5d01',
+  },
+  {
+    name: 'Node.js',
+    icon: '🟢',
+    level: 70,
+    category: 'Backend',
+    color: '#339933',
+  },
+  {
+    name: 'Git & GitHub',
+    icon: '🐙',
+    level: 82,
+    category: 'Tool',
+    color: '#f05032',
+  },
+  {
+    name: 'Responsive Design',
+    icon: '📱',
+    level: 88,
+    category: 'Design',
+    color: '#4f46e5',
+  },
+  {
+    name: 'REST APIs',
+    icon: '🔌',
+    level: 72,
+    category: 'Backend',
+    color: '#6366f1',
+  },
+  {
+    name: 'Modern UI Dev',
+    icon: '✨',
+    level: 83,
+    category: 'Design',
+    color: '#8b5cf6',
+  },
+];
+
+const categories = [...new Set(skills.map(s => s.category))];
+---
+
+<section class="skills section" id="skills" aria-labelledby="skills-heading">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-tag">Tech Stack</span>
+      <h2 class="section-title" id="skills-heading">Skills & Technologies</h2>
+      <p class="section-desc">
+        A curated set of tools and technologies I use to build modern web applications.
+      </p>
+    </header>
+
+    <div class="skills__grid">
+      {skills.map((skill, i) => (
+        <article
+          class="skill-card reveal"
+          style={`animation-delay: ${i * 60}ms`}
+          aria-label={`${skill.name} - ${skill.level}% proficiency`}
+        >
+          <div class="skill-card__icon" aria-hidden="true" style={`--skill-color: ${skill.color}`}>
+            <span>{skill.icon}</span>
+          </div>
+          <div class="skill-card__content">
+            <div class="skill-card__header">
+              <h3 class="skill-card__name">{skill.name}</h3>
+              <span class="skill-card__category badge badge-accent">{skill.category}</span>
+            </div>
+            <div class="skill-card__bar-wrapper">
+              <div
+                class="skill-card__bar"
+                style={`--level: ${skill.level}%; --color: ${skill.color}`}
+                role="progressbar"
+                aria-valuenow={skill.level}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={`${skill.name} proficiency`}
+              >
+                <div class="skill-card__bar-fill"></div>
+              </div>
+              <span class="skill-card__percent">{skill.level}%</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Tools section -->
+    <div class="skills__tools reveal">
+      <h3 class="skills__tools-title">Also familiar with</h3>
+      <div class="skills__tools-list" role="list">
+        {['VS Code', 'Figma', 'npm', 'Vite', 'TypeScript', 'MongoDB', 'Express.js', 'Postman'].map(tool => (
+          <span class="skills__tool" role="listitem">{tool}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-12);
+  }
+
+  /* Skill Card */
+  .skill-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  }
+
+  .skill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-accent);
+  }
+
+  .skill-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--skill-color) 15%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    border: 1px solid color-mix(in srgb, var(--skill-color) 25%, transparent);
+  }
+
+  .skill-card__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .skill-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .skill-card__name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+  }
+
+  .skill-card__category {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+
+  /* Progress bar */
+  .skill-card__bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .skill-card__bar {
+    flex: 1;
+    height: 6px;
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .skill-card__bar-fill {
+    height: 100%;
+    width: var(--level);
+    background: linear-gradient(90deg, var(--color), color-mix(in srgb, var(--color) 70%, var(--color-accent)));
+    border-radius: var(--radius-full);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .skill-card.visible .skill-card__bar-fill {
+    transform: scaleX(1);
+  }
+
+  .skill-card__percent {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-muted);
+    min-width: 32px;
+    text-align: right;
+  }
+
+  /* Tools */
+  .skills__tools {
+    text-align: center;
+  }
+
+  .skills__tools-title {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .skills__tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+  }
+
+  .skills__tool {
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+  }
+
+  .skills__tool:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background: var(--color-accent-pale);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .skills__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .skills__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

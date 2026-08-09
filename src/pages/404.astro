@@ -1,0 +1,204 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="404 — Page Not Found | Muhammad Usman"
+  description="The page you are looking for doesn't exist. Return to Muhammad Usman's portfolio."
+>
+  <Navbar />
+  <main id="main-content" tabindex="-1">
+    <section class="error-page" aria-labelledby="error-heading">
+      <div class="error-page__bg" aria-hidden="true">
+        <div class="error-page__orb error-page__orb--1"></div>
+        <div class="error-page__orb error-page__orb--2"></div>
+      </div>
+
+      <div class="container error-page__container">
+        <div class="error-page__code" aria-hidden="true">404</div>
+
+        <h1 class="error-page__title" id="error-heading">
+          Page <span class="text-gradient">Not Found</span>
+        </h1>
+
+        <p class="error-page__desc">
+          Oops! Looks like this page took a detour. Let's get you back on track.
+        </p>
+
+        <div class="error-page__actions">
+          <a href="/" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Back to Home
+          </a>
+          <a href="/contact" class="btn btn-outline btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Contact Me
+          </a>
+        </div>
+
+        <!-- Quick nav links -->
+        <nav class="error-page__nav" aria-label="Quick navigation">
+          <p class="error-page__nav-label">Or go directly to:</p>
+          <ul class="error-page__nav-links" role="list">
+            <li><a href="/#about" class="error-page__nav-link">About</a></li>
+            <li><a href="/#skills" class="error-page__nav-link">Skills</a></li>
+            <li><a href="/#projects" class="error-page__nav-link">Projects</a></li>
+            <li><a href="/blog" class="error-page__nav-link">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .error-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-hero);
+    overflow: hidden;
+    position: relative;
+    padding-top: var(--nav-height);
+    text-align: center;
+  }
+
+  .error-page__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .error-page__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+  }
+
+  .error-page__orb--1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #4f46e5, transparent 70%);
+    top: -150px;
+    right: -100px;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .error-page__orb--2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #7c3aed, transparent 70%);
+    bottom: -100px;
+    left: -80px;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  .error-page__container {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-20);
+  }
+
+  .error-page__code {
+    font-size: clamp(6rem, 20vw, 12rem);
+    font-weight: var(--font-weight-extrabold);
+    font-family: var(--font-mono);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: var(--space-4);
+    opacity: 0.8;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .error-page__title {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: var(--font-weight-extrabold);
+    color: white;
+    margin-bottom: var(--space-4);
+    animation: fadeInUp 0.7s ease 0.1s both;
+  }
+
+  .error-page__desc {
+    font-size: var(--font-size-lg);
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 480px;
+    margin-inline: auto;
+    margin-bottom: var(--space-10);
+    line-height: var(--line-height-relaxed);
+    animation: fadeInUp 0.7s ease 0.2s both;
+  }
+
+  .error-page__actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-12);
+    animation: fadeInUp 0.7s ease 0.3s both;
+  }
+
+  .error-page__actions .btn-outline {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .error-page__actions .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+    color: white;
+  }
+
+  .error-page__nav {
+    animation: fadeInUp 0.7s ease 0.4s both;
+  }
+
+  .error-page__nav-label {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .error-page__nav-links {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .error-page__nav-link {
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .error-page__nav-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white;
+  }
+
+  @media (max-width: 480px) {
+    .error-page__actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 280px;
+      margin-inline: auto;
+    }
+  }
+</style>

@@ -1,0 +1,733 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Contact | Muhammad Usman"
+  description="Get in touch with Muhammad Usman - FullStack Developer. Available for freelance projects, internships, and full-time opportunities. Based in Lahore, Pakistan."
+>
+  <Navbar />
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section class="contact-hero" aria-labelledby="contact-hero-heading">
+      <div class="contact-hero__bg" aria-hidden="true">
+        <div class="contact-hero__orb"></div>
+      </div>
+      <div class="container contact-hero__container">
+        <span class="section-tag">Get In Touch</span>
+        <h1 class="contact-hero__title" id="contact-hero-heading">
+          Let's <span class="text-gradient">Connect</span>
+        </h1>
+        <p class="contact-hero__desc">
+          Whether you have a project, an opportunity, or just want to say hi — my inbox is always open.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-content section" aria-label="Contact information and form">
+      <div class="container contact-grid">
+        <!-- Info Panel -->
+        <aside class="contact-info reveal" aria-label="Contact details">
+          <h2 class="contact-info__title">Contact Information</h2>
+          <p class="contact-info__desc">
+            I'm always interested in new opportunities. Let's discuss how we can work together.
+          </p>
+
+          <ul class="contact-details" role="list">
+            <li class="contact-detail">
+              <div class="contact-detail__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <span class="contact-detail__label">Location</span>
+                <span class="contact-detail__value">Punjab, Lahore, Pakistan</span>
+              </div>
+            </li>
+            <li class="contact-detail">
+              <div class="contact-detail__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <span class="contact-detail__label">Email</span>
+                <a href="mailto:mrusmantariq24@gmail.com" class="contact-detail__value contact-detail__link">mrusmantariq24@gmail.com</a>
+              </div>
+            </li>
+            <li class="contact-detail">
+              <div class="contact-detail__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </div>
+              <div>
+                <span class="contact-detail__label">GitHub</span>
+                <a href="https://github.com/mrusman24" target="_blank" rel="noopener noreferrer" class="contact-detail__value contact-detail__link">github.com/mrusman24</a>
+              </div>
+            </li>
+            <li class="contact-detail">
+              <div class="contact-detail__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </div>
+              <div>
+                <span class="contact-detail__label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/muhammad-usman-94b01924b/" target="_blank" rel="noopener noreferrer" class="contact-detail__value contact-detail__link">linkedin.com/in/muhammad-usman-94b01924b</a>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Availability badge -->
+          <div class="contact-availability">
+            <div class="contact-availability__dot" aria-hidden="true"></div>
+            <div>
+              <span class="contact-availability__title">Currently Available</span>
+              <span class="contact-availability__desc">Open to internships &amp; full-time roles</span>
+            </div>
+          </div>
+
+          <!-- Map placeholder -->
+          <div class="contact-map" role="img" aria-label="Map showing Lahore, Punjab, Pakistan location">
+            <div class="contact-map__inner">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <p>Lahore, Punjab<br/>Pakistan</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrapper reveal">
+          <div class="contact-form-card">
+            <div class="contact-form-card__header">
+              <h2 class="contact-form-card__title">Send a Message</h2>
+              <p class="contact-form-card__desc">Fill out the form below and I'll get back to you as soon as possible.</p>
+            </div>
+
+            <form
+              class="contact-form"
+              id="contactForm"
+              novalidate
+              aria-label="Contact form"
+              action="https://formspree.io/f/your-form-id"
+              method="POST"
+            >
+              <div class="contact-form__row">
+                <div class="form-field">
+                  <label class="form-field__label" for="name">
+                    Full Name
+                    <span class="form-field__required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="form-field__input-wrapper">
+                    <span class="form-field__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </span>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      class="form-field__input"
+                      placeholder="Muhammad Usman"
+                      autocomplete="name"
+                      required
+                      aria-required="true"
+                      aria-describedby="name-error"
+                    />
+                  </div>
+                  <span class="form-field__error" id="name-error" role="alert" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-field__label" for="email">
+                    Email Address
+                    <span class="form-field__required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="form-field__input-wrapper">
+                    <span class="form-field__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </span>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      class="form-field__input"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      required
+                      aria-required="true"
+                      aria-describedby="email-error"
+                    />
+                  </div>
+                  <span class="form-field__error" id="email-error" role="alert" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="subject">
+                  Subject
+                  <span class="form-field__required" aria-hidden="true">*</span>
+                </label>
+                <div class="form-field__input-wrapper">
+                  <span class="form-field__icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    class="form-field__input"
+                    placeholder="Project Inquiry / Job Opportunity"
+                    required
+                    aria-required="true"
+                    aria-describedby="subject-error"
+                  />
+                </div>
+                <span class="form-field__error" id="subject-error" role="alert" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="message">
+                  Message
+                  <span class="form-field__required" aria-hidden="true">*</span>
+                </label>
+                <div class="form-field__input-wrapper form-field__input-wrapper--textarea">
+                  <span class="form-field__icon form-field__icon--textarea" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </span>
+                  <textarea
+                    id="message"
+                    name="message"
+                    class="form-field__input form-field__textarea"
+                    placeholder="Tell me about your project, timeline, and budget..."
+                    rows="6"
+                    required
+                    aria-required="true"
+                    aria-describedby="message-error"
+                  ></textarea>
+                </div>
+                <span class="form-field__error" id="message-error" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- Success / Error banners (hidden by default) -->
+              <div class="form-status form-status--success" id="formSuccess" hidden role="status" aria-live="polite">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Message sent! I'll get back to you soon.</span>
+              </div>
+              <div class="form-status form-status--error" id="formError" hidden role="alert" aria-live="assertive">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Something went wrong. Please try again or email me directly.</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg contact-form__submit" id="submitBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span class="submit-text">Send Message</span>
+                <span class="submit-loading" hidden aria-hidden="true">
+                  <svg class="spin-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                  Sending...
+                </span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* ── Hero ── */
+  .contact-hero {
+    position: relative;
+    background: var(--gradient-hero);
+    padding-block: var(--space-24);
+    padding-top: calc(var(--nav-height) + var(--space-16));
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .contact-hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .contact-hero__orb {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.3), transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(60px);
+  }
+
+  .contact-hero__container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-hero__title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: var(--font-weight-extrabold);
+    color: white;
+    margin-block: var(--space-4);
+  }
+
+  .contact-hero__desc {
+    font-size: var(--font-size-lg);
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 520px;
+    margin-inline: auto;
+    line-height: var(--line-height-relaxed);
+  }
+
+  /* ── Layout grid ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  /* ── Info Panel ── */
+  .contact-info {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-card);
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-6));
+  }
+
+  .contact-info__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .contact-info__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .contact-detail__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-lg);
+    background: var(--color-accent-pale);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .contact-detail__label {
+    display: block;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+
+  .contact-detail__value {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+  }
+
+  .contact-detail__link {
+    color: var(--color-accent);
+    transition: color var(--transition-fast);
+    word-break: break-all;
+  }
+
+  .contact-detail__link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* Availability */
+  .contact-availability {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-availability__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    flex-shrink: 0;
+    animation: pulse-availability 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-availability {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  }
+
+  .contact-availability__title {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: #10b981;
+  }
+
+  .contact-availability__desc {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* Map placeholder */
+  .contact-map {
+    height: 160px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--gradient-subtle);
+    position: relative;
+  }
+
+  .contact-map__inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    color: var(--color-accent);
+    text-align: center;
+  }
+
+  .contact-map__inner p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-snug);
+  }
+
+  /* ── Form Card ── */
+  .contact-form-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-10);
+    box-shadow: var(--shadow-card);
+  }
+
+  .contact-form-card__header {
+    margin-bottom: var(--space-8);
+  }
+
+  .contact-form-card__title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .contact-form-card__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--line-height-relaxed);
+  }
+
+  /* ── Form fields ── */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .contact-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .form-field__label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .form-field__required {
+    color: #ef4444;
+  }
+
+  .form-field__input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .form-field__input-wrapper--textarea {
+    align-items: flex-start;
+  }
+
+  .form-field__icon {
+    position: absolute;
+    left: var(--space-4);
+    color: var(--color-text-light);
+    pointer-events: none;
+    transition: color var(--transition-fast);
+    display: flex;
+  }
+
+  .form-field__icon--textarea {
+    top: var(--space-4);
+  }
+
+  .form-field__input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) * 2 + 16px);
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    background: var(--color-bg-secondary);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .form-field__input::placeholder {
+    color: var(--color-text-light);
+  }
+
+  .form-field__input:hover {
+    border-color: var(--color-accent-light);
+  }
+
+  .form-field__input:focus {
+    border-color: var(--color-accent);
+    background: var(--color-bg-card);
+    box-shadow: 0 0 0 3px var(--color-accent-glow);
+  }
+
+  .form-field__input:focus + .form-field__icon,
+  .form-field__input-wrapper:focus-within .form-field__icon {
+    color: var(--color-accent);
+  }
+
+  .form-field__input.has-error {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  }
+
+  .form-field__textarea {
+    min-height: 160px;
+    resize: vertical;
+    padding-top: var(--space-4);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .form-field__error {
+    font-size: var(--font-size-xs);
+    color: #ef4444;
+    font-weight: var(--font-weight-medium);
+    min-height: 1rem;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  /* Status banners */
+  .form-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .form-status--success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #10b981;
+  }
+
+  .form-status--error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+  }
+
+  /* Submit button */
+  .contact-form__submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: var(--space-2);
+    position: relative;
+  }
+
+  .spin-icon {
+    animation: spin 1s linear infinite;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-info {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .contact-form__row {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-form-card {
+      padding: var(--space-6);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-form-card {
+      padding: var(--space-5);
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
+  const successMsg = document.getElementById('formSuccess') as HTMLElement | null;
+  const errorMsg = document.getElementById('formError') as HTMLElement | null;
+
+  function getField(id: string) {
+    return document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
+  }
+
+  function getError(id: string) {
+    return document.getElementById(`${id}-error`) as HTMLElement | null;
+  }
+
+  function showError(id: string, msg: string) {
+    const field = getField(id);
+    const error = getError(id);
+    if (field) field.classList.add('has-error');
+    if (error) error.textContent = msg;
+  }
+
+  function clearError(id: string) {
+    const field = getField(id);
+    const error = getError(id);
+    if (field) field.classList.remove('has-error');
+    if (error) error.textContent = '';
+  }
+
+  function validateForm(): boolean {
+    let valid = true;
+
+    const name = (getField('name') as HTMLInputElement)?.value.trim();
+    const email = (getField('email') as HTMLInputElement)?.value.trim();
+    const subject = (getField('subject') as HTMLInputElement)?.value.trim();
+    const message = (getField('message') as HTMLTextAreaElement)?.value.trim();
+
+    clearError('name'); clearError('email'); clearError('subject'); clearError('message');
+
+    if (!name) { showError('name', 'Please enter your full name.'); valid = false; }
+    else if (name.length < 2) { showError('name', 'Name must be at least 2 characters.'); valid = false; }
+
+    if (!email) { showError('email', 'Please enter your email address.'); valid = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email', 'Please enter a valid email address.'); valid = false; }
+
+    if (!subject) { showError('subject', 'Please enter a subject.'); valid = false; }
+    else if (subject.length < 4) { showError('subject', 'Subject must be at least 4 characters.'); valid = false; }
+
+    if (!message) { showError('message', 'Please enter a message.'); valid = false; }
+    else if (message.length < 20) { showError('message', 'Message must be at least 20 characters.'); valid = false; }
+
+    return valid;
+  }
+
+  // Live validation on blur
+  ['name', 'email', 'subject', 'message'].forEach(id => {
+    const field = getField(id);
+    field?.addEventListener('blur', () => validateForm());
+    field?.addEventListener('input', () => {
+      if (field.classList.contains('has-error')) clearError(id);
+    });
+  });
+
+  form?.addEventListener('submit', async (e: Event) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    const submitText = submitBtn?.querySelector('.submit-text') as HTMLElement | null;
+    const submitLoading = submitBtn?.querySelector('.submit-loading') as HTMLElement | null;
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitText) submitText.hidden = true;
+    if (submitLoading) submitLoading.hidden = false;
+    if (successMsg) successMsg.hidden = true;
+    if (errorMsg) errorMsg.hidden = true;
+
+    try {
+      const data = new FormData(form as HTMLFormElement);
+      const response = await fetch((form as HTMLFormElement).action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        if (successMsg) successMsg.hidden = false;
+        (form as HTMLFormElement).reset();
+      } else {
+        if (errorMsg) errorMsg.hidden = false;
+      }
+    } catch {
+      if (errorMsg) errorMsg.hidden = false;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitText) submitText.hidden = false;
+      if (submitLoading) submitLoading.hidden = true;
+    }
+  });
+</script>

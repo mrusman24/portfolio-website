@@ -1,0 +1,624 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }: { data: CollectionEntry<'blog'>['data'] }) => !data.draft);
+  return posts.map((post: CollectionEntry<'blog'>) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props as Props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+// Get related posts (same category, exclude current)
+const allPosts = await getCollection('blog', ({ data }: { data: CollectionEntry<'blog'>['data'] }) => !data.draft);
+const relatedPosts = allPosts
+  .filter((p: CollectionEntry<'blog'>) => p.id !== post.id && p.data.category === post.data.category)
+  .slice(0, 2);
+
+const categoryColors: Record<string, string> = {
+  Astro: 'linear-gradient(135deg, #ff5d01, #ff8a4c)',
+  React: 'linear-gradient(135deg, #61dafb, #0ea5e9)',
+  JavaScript: 'linear-gradient(135deg, #f7df1e, #fbbf24)',
+  CSS: 'linear-gradient(135deg, #1572b6, #4f46e5)',
+};
+const bgGradient = categoryColors[post.data.category] || 'linear-gradient(135deg, #4f46e5, #7c3aed)';
+---
+
+<Layout
+  title={`${post.data.title} | Muhammad Usman Blog`}
+  description={post.data.description}
+  type="article"
+>
+  <Navbar />
+  <main id="main-content" tabindex="-1">
+    <!-- Article Header -->
+    <header class="post-header" aria-label="Article header">
+      <div class="post-header__image" style={`background: ${bgGradient}`} aria-hidden="true">
+        <div class="post-header__image-overlay"></div>
+      </div>
+      <div class="container post-header__container">
+        <nav class="post-breadcrumb" aria-label="Breadcrumb">
+          <a href="/" class="post-breadcrumb__link">Home</a>
+          <span aria-hidden="true">›</span>
+          <a href="/blog" class="post-breadcrumb__link">Blog</a>
+          <span aria-hidden="true">›</span>
+          <span class="post-breadcrumb__current" aria-current="page">{post.data.title}</span>
+        </nav>
+
+        <div class="post-header__meta">
+          <span class="post-header__category" style={`background: ${bgGradient}`}>
+            {post.data.category}
+          </span>
+          {post.data.tags.map((tag: string) => (
+            <span class="post-header__tag">#{tag}</span>
+          ))}
+        </div>
+
+        <h1 class="post-header__title">{post.data.title}</h1>
+        <p class="post-header__desc">{post.data.description}</p>
+
+        <div class="post-header__info">
+          <div class="post-author">
+            <img src="/profile.png" alt="Muhammad Usman" width="44" height="44" loading="lazy" decoding="async" class="post-author__avatar-img" />
+            <div>
+              <span class="post-author__name">Muhammad Usman</span>
+              <span class="post-author__role">FullStack Developer</span>
+            </div>
+          </div>
+          <div class="post-header__stats">
+            <time class="post-header__date" datetime={post.data.pubDate.toISOString()}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              {formattedDate}
+            </time>
+            {post.data.readingTime && (
+              <span class="post-header__reading">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                {post.data.readingTime} min read
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Article Body -->
+    <div class="post-body">
+      <div class="container post-body__container">
+        <!-- Article Content -->
+        <article class="post-content prose" aria-label="Article content">
+          <Content />
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="post-sidebar" aria-label="Article sidebar">
+          <!-- Author card -->
+          <div class="sidebar-card">
+            <div class="sidebar-author">
+              <img src="/profile.png" alt="Muhammad Usman" width="48" height="48" loading="lazy" decoding="async" class="sidebar-author__avatar-img" />
+              <div>
+                <h3 class="sidebar-author__name">Muhammad Usman</h3>
+                <p class="sidebar-author__role">FullStack Developer</p>
+              </div>
+            </div>
+            <p class="sidebar-author__bio">
+              Passionate developer building fast, responsive web applications with clean code.
+            </p>
+            <div class="sidebar-author__links">
+              <a href="https://github.com/mrusman24" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" aria-label="GitHub profile">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/muhammad-usman-94b01924b/" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" aria-label="LinkedIn profile">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="sidebar-card">
+            <h3 class="sidebar-card__title">Tags</h3>
+            <div class="sidebar-tags">
+              {post.data.tags.map((tag: string) => (
+                <span class="sidebar-tag">#{tag}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Related -->
+          {relatedPosts.length > 0 && (
+            <div class="sidebar-card">
+              <h3 class="sidebar-card__title">Related Posts</h3>
+              <div class="sidebar-related">
+                {relatedPosts.map((related: CollectionEntry<'blog'>) => (
+                  <a href={`/blog/${related.id}`} class="sidebar-related-item">
+                    <span class="sidebar-related-item__title">{related.data.title}</span>
+                    <span class="sidebar-related-item__date">
+                      {related.data.pubDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="post-nav container">
+      <a href="/blog" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Blog
+      </a>
+      <a href="/contact" class="btn btn-primary">
+        Have a question? Let's talk
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* Header */
+  .post-header {
+    position: relative;
+    padding-top: var(--nav-height);
+  }
+
+  .post-header__image {
+    height: 320px;
+    position: relative;
+  }
+
+  .post-header__image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+  }
+
+  .post-header__container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    padding-bottom: var(--space-8);
+  }
+
+  /* Breadcrumb */
+  .post-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .post-breadcrumb__link {
+    color: rgba(255,255,255,0.7);
+    transition: color var(--transition-fast);
+  }
+
+  .post-breadcrumb__link:hover { color: white; }
+
+  .post-breadcrumb span[aria-hidden] { color: rgba(255,255,255,0.4); }
+
+  .post-breadcrumb__current {
+    color: rgba(255,255,255,0.5);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 300px;
+  }
+
+  /* Meta */
+  .post-header__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-4);
+  }
+
+  .post-header__category {
+    padding: 3px 12px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .post-header__tag {
+    font-size: var(--font-size-xs);
+    color: rgba(255,255,255,0.6);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .post-header__title {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-weight: var(--font-weight-extrabold);
+    color: white;
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--space-3);
+    max-width: 800px;
+  }
+
+  .post-header__desc {
+    font-size: var(--font-size-lg);
+    color: rgba(255,255,255,0.7);
+    max-width: 700px;
+    margin-bottom: var(--space-6);
+  }
+
+  .post-header__info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  /* Author */
+  .post-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .post-author__avatar-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    border: 2px solid rgba(255,255,255,0.3);
+    flex-shrink: 0;
+  }
+
+  /* keep old class as fallback */
+  .post-author__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    border: 2px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-mono);
+    color: white;
+  }
+
+  .post-author__name {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    color: white;
+    font-size: var(--font-size-sm);
+  }
+
+  .post-author__role {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: rgba(255,255,255,0.6);
+  }
+
+  .post-header__stats {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .post-header__date,
+  .post-header__reading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Body */
+  .post-body {
+    padding-block: var(--space-12);
+  }
+
+  .post-body__container {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  /* Prose content */
+  .prose {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-10);
+    box-shadow: var(--shadow-card);
+  }
+
+  .prose :global(h1),
+  .prose :global(h2),
+  .prose :global(h3),
+  .prose :global(h4) {
+    color: var(--color-text);
+    margin-block: var(--space-6) var(--space-3);
+    line-height: var(--line-height-snug);
+  }
+
+  .prose :global(h1) { font-size: var(--font-size-3xl); }
+  .prose :global(h2) {
+    font-size: var(--font-size-2xl);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .prose :global(h3) { font-size: var(--font-size-xl); }
+
+  .prose :global(p) {
+    margin-bottom: var(--space-5);
+    color: var(--color-text-muted);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .prose :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(strong) {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-accent-pale);
+    color: var(--color-accent);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  .prose :global(pre) {
+    background: #0f172a;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    overflow-x: auto;
+    margin-block: var(--space-6);
+  }
+
+  .prose :global(pre code) {
+    background: none;
+    color: #e2e8f0;
+    padding: 0;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: var(--space-6);
+    margin-bottom: var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  .prose :global(ul) { list-style: disc; }
+  .prose :global(ol) { list-style: decimal; }
+
+  .prose :global(li) {
+    margin-bottom: var(--space-2);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .prose :global(blockquote) {
+    border-left: 4px solid var(--color-accent);
+    padding-left: var(--space-5);
+    margin-block: var(--space-6);
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  .prose :global(hr) {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin-block: var(--space-8);
+  }
+
+  /* Sidebar */
+  .post-sidebar {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .sidebar-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+  }
+
+  .sidebar-card__title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-4);
+  }
+
+  .sidebar-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .sidebar-author__avatar-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    flex-shrink: 0;
+    border: 2px solid var(--color-border);
+  }
+
+  .sidebar-author__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-mono);
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .sidebar-author__name {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    display: block;
+  }
+
+  .sidebar-author__role {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    display: block;
+  }
+
+  .sidebar-author__bio {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--space-3);
+  }
+
+  .sidebar-author__links {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .sidebar-social-link {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast), background var(--transition-fast);
+  }
+
+  .sidebar-social-link:hover {
+    color: var(--color-accent);
+    background: var(--color-accent-pale);
+    border-color: var(--color-accent);
+  }
+
+  .sidebar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .sidebar-tag {
+    padding: 3px 10px;
+    background: var(--color-accent-pale);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    color: var(--color-accent);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .sidebar-related {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .sidebar-related-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-secondary);
+    text-decoration: none;
+    transition: background var(--transition-fast);
+  }
+
+  .sidebar-related-item:hover {
+    background: var(--color-accent-pale);
+  }
+
+  .sidebar-related-item__title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    line-height: var(--line-height-snug);
+  }
+
+  .sidebar-related-item__date {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* Post nav */
+  .post-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    padding-bottom: var(--space-12);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .post-body__container {
+      grid-template-columns: 1fr;
+    }
+
+    .post-sidebar {
+      position: static;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .post-header__image { height: 240px; }
+    .prose { padding: var(--space-6); }
+  }
+</style>
