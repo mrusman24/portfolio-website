@@ -1,4 +1,5 @@
 ---
+import CloudinaryImage from './CloudinaryImage.astro';
 ---
 
 <section class="hero" id="home" aria-label="Hero section">
@@ -70,14 +71,15 @@
         <div class="hero__image-ring" aria-hidden="true"></div>
         <div class="hero__image-ring hero__image-ring--2" aria-hidden="true"></div>
         <div class="hero__avatar" aria-label="Muhammad Usman profile picture">
-          <img
-            src="/profile.png"
+          <CloudinaryImage
+            publicId="mypicture"
             alt="Muhammad Usman — FullStack Developer"
-            width="340"
-            height="340"
+            width={340}
+            height={340}
             loading="eager"
-            decoding="async"
             class="hero__avatar-img"
+            sizes="(max-width: 480px) 180px, (max-width: 1024px) 280px, 340px"
+            widths={[180, 280, 340, 680]}
           />
         </div>
 

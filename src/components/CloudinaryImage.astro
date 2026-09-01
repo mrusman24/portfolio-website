@@ -1,0 +1,93 @@
+---
+/**
+ * CloudinaryImage.astro
+ *
+ * Drop-in <img> wrapper for Cloudinary-hosted images.
+ * Generates optimised Cloudinary delivery URLs from a public ID,
+ * with automatic f_auto/q_auto transformations.
+ *
+ * Usage:
+ *   import CloudinaryImage from '../components/CloudinaryImage.astro';
+ *
+ *   <!-- Profile photo — eager (above the fold) -->
+ *   <CloudinaryImage
+ *     publicId="mypicture"
+ *     alt="Muhammad Usman — FullStack Developer"
+ *     width={340}
+ *     height={340}
+ *     loading="eager"
+ *     class="hero__avatar-img"
+ *     sizes="(max-width: 480px) 180px, (max-width: 1024px) 280px, 340px"
+ *     widths={[180, 280, 340, 680]}
+ *   />
+ *
+ *   <!-- Project screenshot — lazy (below the fold) -->
+ *   <CloudinaryImage
+ *     publicId="projects/my-screenshot"
+ *     alt="Project screenshot"
+ *     width={600}
+ *     height={400}
+ *   />
+ */
+import { cloudinaryUrl, cloudinarySrcset } from '../lib/cloudinary';
+
+export interface Props {
+  /** Cloudinary public ID, e.g. "mypicture" or "folder/image-name" */
+  publicId: string;
+  /** Descriptive alt text (required for accessibility). */
+  alt: string;
+  /** Rendered width in px — prevents CLS. */
+  width: number;
+  /** Rendered height in px — prevents CLS. */
+  height: number;
+  /**
+   * "eager"  — preload; use for hero / above-the-fold images.
+   * "lazy"   — defer (default); use for below-the-fold images.
+   */
+  loading?: 'eager' | 'lazy';
+  /** Additional CSS class names applied to the <img>. */
+  class?: string;
+  /**
+   * Responsive sizes attribute — tells the browser how wide the image
+   * will be at each breakpoint so it can choose the right srcset entry.
+   * Example: "(max-width: 768px) 100vw, 50vw"
+   */
+  sizes?: string;
+  /**
+   * Optional array of widths (px) to generate a srcset for responsive images.
+   * Example: [320, 640, 960, 1200]
+   */
+  widths?: number[];
+}
+
+const {
+  publicId,
+  alt,
+  width,
+  height,
+  loading = 'lazy',
+  class: className = '',
+  sizes,
+  widths,
+} = Astro.props;
+
+const resolvedSrc = cloudinaryUrl(publicId);
+
+const srcset =
+  widths && widths.length > 0
+    ? cloudinarySrcset(publicId, widths)
+    : undefined;
+---
+
+<img
+  src={resolvedSrc}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={loading}
+  decoding={loading === 'eager' ? 'sync' : 'async'}
+  fetchpriority={loading === 'eager' ? 'high' : undefined}
+  class={className}
+  srcset={srcset}
+  sizes={sizes}
+/>

@@ -106,7 +106,7 @@ import Footer from '../components/Footer.astro';
               id="contactForm"
               novalidate
               aria-label="Contact form"
-              action="https://formspree.io/f/your-form-id"
+              action="https://api.web3forms.com/submit"
               method="POST"
             >
               <div class="contact-form__row">
@@ -208,11 +208,7 @@ import Footer from '../components/Footer.astro';
               <!-- Success / Error banners (hidden by default) -->
               <div class="form-status form-status--success" id="formSuccess" hidden role="status" aria-live="polite">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Message sent! I'll get back to you soon.</span>
-              </div>
-              <div class="form-status form-status--error" id="formError" hidden role="alert" aria-live="assertive">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>Something went wrong. Please try again or email me directly.</span>
+                <span>Thank you for your message! I'll get back to you as soon as possible.</span>
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg contact-form__submit" id="submitBtn">
@@ -638,6 +634,7 @@ import Footer from '../components/Footer.astro';
   const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
   const successMsg = document.getElementById('formSuccess') as HTMLElement | null;
   const errorMsg = document.getElementById('formError') as HTMLElement | null;
+  const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
 
   function getField(id: string) {
     return document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
@@ -661,6 +658,11 @@ import Footer from '../components/Footer.astro';
     if (error) error.textContent = '';
   }
 
+  function hideStatusMessages() {
+    if (successMsg) successMsg.hidden = true;
+    if (errorMsg) errorMsg.hidden = true;
+  }
+
   function validateForm(): boolean {
     let valid = true;
 
@@ -671,17 +673,28 @@ import Footer from '../components/Footer.astro';
 
     clearError('name'); clearError('email'); clearError('subject'); clearError('message');
 
-    if (!name) { showError('name', 'Please enter your full name.'); valid = false; }
-    else if (name.length < 2) { showError('name', 'Name must be at least 2 characters.'); valid = false; }
+    if (!name) {
+      showError('name', 'Please enter your full name.');
+      valid = false;
+    }
 
-    if (!email) { showError('email', 'Please enter your email address.'); valid = false; }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email', 'Please enter a valid email address.'); valid = false; }
+    if (!email) {
+      showError('email', 'Please enter your email address.');
+      valid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('email', 'Please enter a valid email address.');
+      valid = false;
+    }
 
-    if (!subject) { showError('subject', 'Please enter a subject.'); valid = false; }
-    else if (subject.length < 4) { showError('subject', 'Subject must be at least 4 characters.'); valid = false; }
+    if (!subject) {
+      showError('subject', 'Please enter a subject.');
+      valid = false;
+    }
 
-    if (!message) { showError('message', 'Please enter a message.'); valid = false; }
-    else if (message.length < 20) { showError('message', 'Message must be at least 20 characters.'); valid = false; }
+    if (!message) {
+      showError('message', 'Please enter a message.');
+      valid = false;
+    }
 
     return valid;
   }
@@ -705,18 +718,37 @@ import Footer from '../components/Footer.astro';
     if (submitBtn) submitBtn.disabled = true;
     if (submitText) submitText.hidden = true;
     if (submitLoading) submitLoading.hidden = false;
-    if (successMsg) successMsg.hidden = true;
-    if (errorMsg) errorMsg.hidden = true;
+    if (form) form.setAttribute('aria-busy', 'true');
+    hideStatusMessages();
 
     try {
-      const data = new FormData(form as HTMLFormElement);
+      if (!accessKey) {
+        throw new Error('Missing Web3Forms access key');
+      }
+
+      const payload = {
+        access_key: accessKey,
+        name: (getField('name') as HTMLInputElement | null)?.value.trim(),
+        email: (getField('email') as HTMLInputElement | null)?.value.trim(),
+        subject: (getField('subject') as HTMLInputElement | null)?.value.trim(),
+        message: (getField('message') as HTMLTextAreaElement | null)?.value.trim(),
+        replyto: (getField('email') as HTMLInputElement | null)?.value.trim(),
+        from_name: (getField('name') as HTMLInputElement | null)?.value.trim(),
+      };
+
       const response = await fetch((form as HTMLFormElement).action, {
         method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
       });
 
-      if (response.ok) {
+      const result = await response.json().catch(() => null);
+      const isSuccess = response.ok && result?.success !== false;
+
+      if (isSuccess) {
         if (successMsg) successMsg.hidden = false;
         (form as HTMLFormElement).reset();
       } else {
@@ -728,6 +760,7 @@ import Footer from '../components/Footer.astro';
       if (submitBtn) submitBtn.disabled = false;
       if (submitText) submitText.hidden = false;
       if (submitLoading) submitLoading.hidden = true;
+      if (form) form.setAttribute('aria-busy', 'false');
     }
   });
 </script>

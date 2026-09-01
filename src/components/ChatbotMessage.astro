@@ -1,0 +1,40 @@
+---
+/**
+ * This component provides the HTML template structure for chatbot messages.
+ * The actual message rendering is done dynamically by the Chatbot.astro client-side script.
+ * This file serves as documentation of the message markup structure.
+ */
+---
+
+<!-- 
+  Bot Message Template (rendered dynamically by JS):
+  <div class="chatbot-msg chatbot-msg--bot">
+    <div class="chatbot-msg__avatar" aria-hidden="true">🤖</div>
+    <div class="chatbot-msg__content">
+      <div class="chatbot-msg__bubble">
+        ...safe HTML content...
+      </div>
+      <div class="chatbot-msg__meta">
+        <span class="chatbot-msg__time">12:00 PM</span>
+        <div class="chatbot-msg__actions">
+          <button class="chatbot-msg__action-btn" data-action="copy" title="Copy" aria-label="Copy message">📋</button>
+          <button class="chatbot-msg__action-btn" data-action="like" title="Like" aria-label="Like response">👍</button>
+          <button class="chatbot-msg__action-btn" data-action="dislike" title="Dislike" aria-label="Dislike response">👎</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  User Message Template (rendered dynamically by JS):
+  <div class="chatbot-msg chatbot-msg--user">
+    <div class="chatbot-msg__avatar" aria-hidden="true">👤</div>
+    <div class="chatbot-msg__content">
+      <div class="chatbot-msg__bubble">
+        ...escaped text...
+      </div>
+      <div class="chatbot-msg__meta">
+        <span class="chatbot-msg__time">12:00 PM</span>
+      </div>
+    </div>
+  </div>
+-->

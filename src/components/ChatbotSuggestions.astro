@@ -1,0 +1,22 @@
+---
+const suggestions = [
+  'Who is Muhammad?',
+  'What are his skills?',
+  'Show me his projects',
+  'What services does he offer?',
+  'How can I contact him?',
+];
+---
+
+<div class="chatbot-suggestions" id="chatbotSuggestions" role="group" aria-label="Suggested questions">
+  {suggestions.map((text) => (
+    <button
+      class="chatbot-chip"
+      type="button"
+      data-suggestion={text}
+      aria-label={`Ask: ${text}`}
+    >
+      {text}
+    </button>
+  ))}
+</div>

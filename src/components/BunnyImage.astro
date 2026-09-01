@@ -1,0 +1,74 @@
+---
+/**
+ * BunnyImage.astro
+ *
+ * Drop-in <img> wrapper for Bunny CDN hosted images.
+ * Automatically resolves the CDN base URL from PUBLIC_BUNNY_CDN_URL,
+ * falls back to /public paths during local development, and generates
+ * a responsive srcset when Bunny Optimizer is enabled on the Pull Zone.
+ *
+ * Usage:
+ *   import BunnyImage from '../components/BunnyImage.astro';
+ *
+ *   <!-- Profile photo — eager (above the fold) -->
+ *   <BunnyImage
+ *     src="profile/muhammad-usman.webp"
+ *     alt="Muhammad Usman — FullStack Developer"
+ *     width={340}
+ *     height={340}
+ *     loading="eager"
+ *     class="hero__avatar-img"
+ *   />
+ *
+ *   <!-- Project screenshot — lazy (below the fold) -->
+ *   <BunnyImage
+ *     src="projects/crm-dashboard.webp"
+ *     alt="CRM Dashboard screenshot"
+ *     width={600}
+ *     height={400}
+ *     sizes="(max-width: 768px) 100vw, 600px"
+ *     widths={[320, 600, 900]}
+ *   />
+ */
+import { bunnyUrl, type BunnyImageProps } from '../lib/bunny';
+
+interface Props extends BunnyImageProps {}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  loading = 'lazy',
+  class: className = '',
+  sizes,
+  widths,
+} = Astro.props;
+
+const resolvedSrc = bunnyUrl(src);
+
+/**
+ * Build a srcset string using Bunny Optimizer's ?width= query parameter.
+ * This only has an effect when "Bunny Optimizer" is enabled on the Pull Zone.
+ * When CDN is not yet configured the srcset is omitted and the single src is used.
+ */
+function buildSrcset(base: string, ws: number[]): string {
+  return ws.map((w) => `${base}?width=${w} ${w}w`).join(', ');
+}
+
+const srcset =
+  widths && widths.length > 0 ? buildSrcset(resolvedSrc, widths) : undefined;
+---
+
+<img
+  src={resolvedSrc}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={loading}
+  decoding={loading === 'eager' ? 'sync' : 'async'}
+  fetchpriority={loading === 'eager' ? 'high' : undefined}
+  class={className}
+  srcset={srcset}
+  sizes={sizes}
+/>

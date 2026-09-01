@@ -1,0 +1,520 @@
+---
+import '../styles/chatbot.css';
+import ChatbotSuggestions from './ChatbotSuggestions.astro';
+---
+
+<!-- Floating Toggle Button -->
+<button
+  class="chatbot-toggle"
+  id="chatbotToggle"
+  type="button"
+  aria-label="Open AI assistant"
+  aria-expanded="false"
+  aria-controls="chatbotPanel"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+</button>
+
+<!-- Chat Panel -->
+<div
+  class="chatbot-panel"
+  id="chatbotPanel"
+  role="dialog"
+  aria-label="Muhammad's AI Assistant"
+  data-open="false"
+>
+  <!-- Header -->
+  <div class="chatbot-header">
+    <div class="chatbot-header__info">
+      <div class="chatbot-header__avatar" aria-hidden="true">🤖</div>
+      <div class="chatbot-header__text">
+        <span class="chatbot-header__title">Muhammad's AI Assistant</span>
+        <span class="chatbot-header__subtitle">Ask me anything about Muhammad</span>
+      </div>
+    </div>
+    <div class="chatbot-header__actions">
+      <button
+        class="chatbot-header__btn"
+        id="chatbotNewChat"
+        type="button"
+        title="New Chat"
+        aria-label="Start new chat"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10"/>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+        </svg>
+      </button>
+      <button
+        class="chatbot-header__btn"
+        id="chatbotClose"
+        type="button"
+        title="Close chat"
+        aria-label="Close chat"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite" aria-label="Chat messages">
+    <!-- Welcome message inserted by JS -->
+  </div>
+
+  <!-- Suggestions -->
+  <ChatbotSuggestions />
+
+  <!-- Input Area -->
+  <div class="chatbot-input-area">
+    <textarea
+      class="chatbot-textarea"
+      id="chatbotInput"
+      placeholder="Type a message..."
+      rows="1"
+      aria-label="Type your message"
+      maxlength="1000"
+    ></textarea>
+    <button
+      class="chatbot-send-btn"
+      id="chatbotSend"
+      type="button"
+      disabled
+      aria-label="Send message"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="chatbot-toast" id="chatbotToast" role="status" aria-live="polite"></div>
+
+<script>
+  // ===== Chatbot Client-Side Logic =====
+  // Deferred initialization - only runs when DOM is ready
+
+  function initChatbot() {
+    // DOM References
+    const toggle = document.getElementById('chatbotToggle');
+    const panel = document.getElementById('chatbotPanel');
+    const closeBtn = document.getElementById('chatbotClose');
+    const newChatBtn = document.getElementById('chatbotNewChat');
+    const messagesEl = document.getElementById('chatbotMessages');
+    const inputEl = document.getElementById('chatbotInput');
+    const sendBtn = document.getElementById('chatbotSend');
+    const suggestionsEl = document.getElementById('chatbotSuggestions');
+    const toastEl = document.getElementById('chatbotToast');
+
+    if (!toggle || !panel || !messagesEl || !inputEl || !sendBtn) return;
+
+    // ===== Analytics (lightweight, local-only) =====
+    const analytics = {
+      data: { messagesSent: 0, interactions: 0, responseTimes: [], events: [] },
+      track(name) {
+        this.data.interactions++;
+        this.data.events.push({ name, ts: Date.now() });
+        if (this.data.events.length > 50) this.data.events.shift();
+      },
+      recordMessage() { this.data.messagesSent++; this.track('send_message'); },
+      recordResponseTime(ms) { this.data.responseTimes.push(ms); },
+    };
+
+    // ===== State =====
+    let isOpen = false;
+    let isLoading = false;
+    let toastTimeout = null;
+
+    const WELCOME_MSG = "Hi! I'm Muhammad's AI assistant. How can I help you today?";
+
+    // ===== Helpers =====
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.appendChild(document.createTextNode(str));
+      return div.innerHTML;
+    }
+
+    function getTime() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function showToast(message) {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 2500);
+    }
+
+    function scrollToBottom() {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    // ===== Safe Text Rendering =====
+    // Converts markdown-like text to safe DOM nodes (no innerHTML with raw AI text)
+    function renderBotText(text) {
+      const container = document.createDocumentFragment();
+      const lines = text.split('\n');
+      let currentList = null;
+      let listType = null; // 'ul' or 'ol'
+
+      for (const line of lines) {
+        const trimmedLine = line.trim();
+
+        // Check for unordered list item: - or •
+        const ulMatch = trimmedLine.match(/^[-•\*]\s+(.+)/);
+        // Check for ordered list item: 1. or 1)
+        const olMatch = trimmedLine.match(/^(\d+)[.)\]]\s+(.+)/);
+
+        if (ulMatch) {
+          if (listType !== 'ul') {
+            currentList = document.createElement('ul');
+            container.appendChild(currentList);
+            listType = 'ul';
+          }
+          const li = document.createElement('li');
+          appendFormattedText(li, ulMatch[1]);
+          currentList.appendChild(li);
+        } else if (olMatch) {
+          if (listType !== 'ol') {
+            currentList = document.createElement('ol');
+            container.appendChild(currentList);
+            listType = 'ol';
+          }
+          const li = document.createElement('li');
+          appendFormattedText(li, olMatch[2]);
+          currentList.appendChild(li);
+        } else {
+          // End current list
+          currentList = null;
+          listType = null;
+
+          if (trimmedLine === '') continue;
+
+          const p = document.createElement('p');
+          appendFormattedText(p, trimmedLine);
+          container.appendChild(p);
+        }
+      }
+
+      return container;
+    }
+
+    // Appends text with **bold** formatting safely
+    function appendFormattedText(parent, text) {
+      const parts = text.split(/(\*\*[^*]+\*\*)/);
+      for (const part of parts) {
+        if (part.startsWith('**') && part.endsWith('**')) {
+          const strong = document.createElement('strong');
+          strong.textContent = part.slice(2, -2);
+          parent.appendChild(strong);
+        } else {
+          parent.appendChild(document.createTextNode(part));
+        }
+      }
+    }
+
+    // ===== Message Rendering =====
+    function addBotMessage(text) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'chatbot-msg chatbot-msg--bot';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'chatbot-msg__avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = '🤖';
+
+      const content = document.createElement('div');
+      content.className = 'chatbot-msg__content';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'chatbot-msg__bubble';
+      bubble.appendChild(renderBotText(text));
+
+      const meta = document.createElement('div');
+      meta.className = 'chatbot-msg__meta';
+
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'chatbot-msg__time';
+      timeSpan.textContent = getTime();
+
+      const actions = document.createElement('div');
+      actions.className = 'chatbot-msg__actions';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'chatbot-msg__action-btn';
+      copyBtn.setAttribute('data-action', 'copy');
+      copyBtn.title = 'Copy';
+      copyBtn.setAttribute('aria-label', 'Copy message');
+      copyBtn.textContent = '📋';
+
+      const likeBtn = document.createElement('button');
+      likeBtn.className = 'chatbot-msg__action-btn';
+      likeBtn.setAttribute('data-action', 'like');
+      likeBtn.title = 'Like';
+      likeBtn.setAttribute('aria-label', 'Like response');
+      likeBtn.textContent = '👍';
+
+      const dislikeBtn = document.createElement('button');
+      dislikeBtn.className = 'chatbot-msg__action-btn';
+      dislikeBtn.setAttribute('data-action', 'dislike');
+      dislikeBtn.title = 'Dislike';
+      dislikeBtn.setAttribute('aria-label', 'Dislike response');
+      dislikeBtn.textContent = '👎';
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(likeBtn);
+      actions.appendChild(dislikeBtn);
+      meta.appendChild(timeSpan);
+      meta.appendChild(actions);
+      content.appendChild(bubble);
+      content.appendChild(meta);
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(content);
+      messagesEl.appendChild(wrapper);
+      scrollToBottom();
+    }
+
+    function addUserMessage(text) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'chatbot-msg chatbot-msg--user';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'chatbot-msg__avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = '👤';
+
+      const content = document.createElement('div');
+      content.className = 'chatbot-msg__content';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'chatbot-msg__bubble';
+      bubble.textContent = text; // Safe: textContent escapes HTML
+
+      const meta = document.createElement('div');
+      meta.className = 'chatbot-msg__meta';
+
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'chatbot-msg__time';
+      timeSpan.textContent = getTime();
+
+      meta.appendChild(timeSpan);
+      content.appendChild(bubble);
+      content.appendChild(meta);
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(content);
+      messagesEl.appendChild(wrapper);
+      scrollToBottom();
+    }
+
+    function addTypingIndicator() {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'chatbot-typing';
+      wrapper.id = 'chatbotTyping';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'chatbot-msg__avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = '🤖';
+
+      const dots = document.createElement('div');
+      dots.className = 'chatbot-typing__dots';
+      dots.setAttribute('aria-label', 'AI is typing');
+      dots.innerHTML = '<span></span><span></span><span></span>';
+
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(dots);
+      messagesEl.appendChild(wrapper);
+      scrollToBottom();
+      return wrapper;
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('chatbotTyping');
+      if (el) el.remove();
+    }
+
+    // ===== Open / Close =====
+    function openChat() {
+      isOpen = true;
+      panel.setAttribute('data-open', 'true');
+      toggle.setAttribute('aria-expanded', 'true');
+      inputEl.focus();
+      analytics.track('open_chat');
+    }
+
+    function closeChat() {
+      isOpen = false;
+      panel.setAttribute('data-open', 'false');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+      analytics.track('close_chat');
+    }
+
+    // ===== Send Message =====
+    async function sendMessage() {
+      const text = inputEl.value.trim();
+      if (!text || isLoading) return;
+
+      addUserMessage(text);
+      inputEl.value = '';
+      inputEl.style.height = 'auto';
+      sendBtn.disabled = true;
+      isLoading = true;
+
+      // Hide suggestions after first message
+      if (suggestionsEl) suggestionsEl.style.display = 'none';
+
+      analytics.recordMessage();
+
+      const typingEl = addTypingIndicator();
+      const startTime = Date.now();
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text }),
+        });
+
+        removeTypingIndicator();
+        const responseTime = Date.now() - startTime;
+        analytics.recordResponseTime(responseTime);
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          const errMsg = errData.error || 'Something went wrong. Please try again.';
+          addBotMessage(errMsg);
+          return;
+        }
+
+        const data = await response.json();
+        if (data.reply) {
+          addBotMessage(data.reply);
+        } else {
+          addBotMessage('Sorry, I received an empty response. Please try again.');
+        }
+      } catch (err) {
+        removeTypingIndicator();
+        addBotMessage('Unable to connect to the AI service. Please check your connection and try again.');
+        console.error('[Chatbot] Network error:', err);
+      } finally {
+        isLoading = false;
+        sendBtn.disabled = inputEl.value.trim() === '';
+      }
+    }
+
+    // ===== New Chat =====
+    function newChat() {
+      messagesEl.innerHTML = '';
+      addBotMessage(WELCOME_MSG);
+      if (suggestionsEl) suggestionsEl.style.display = '';
+      showToast('New chat started');
+      analytics.track('new_chat');
+    }
+
+    // ===== Event Listeners =====
+
+    // Toggle button
+    toggle.addEventListener('click', () => {
+      if (isOpen) closeChat();
+      else openChat();
+    });
+
+    // Close button
+    if (closeBtn) closeBtn.addEventListener('click', closeChat);
+
+    // New chat button
+    if (newChatBtn) newChatBtn.addEventListener('click', newChat);
+
+    // Send button
+    sendBtn.addEventListener('click', sendMessage);
+
+    // Enter / Shift+Enter
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // Auto-resize textarea
+    inputEl.addEventListener('input', () => {
+      inputEl.style.height = 'auto';
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 100) + 'px';
+      sendBtn.disabled = inputEl.value.trim() === '';
+    });
+
+    // Suggestion chips
+    if (suggestionsEl) {
+      suggestionsEl.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chatbot-chip');
+        if (!chip) return;
+        const text = chip.dataset.suggestion;
+        if (!text) return;
+        inputEl.value = text;
+        inputEl.dispatchEvent(new Event('input'));
+        inputEl.focus();
+        analytics.track('chip_used');
+      });
+    }
+
+    // Message actions (Copy, Like, Dislike) via event delegation
+    messagesEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.chatbot-msg__action-btn');
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === 'copy') {
+        const bubble = btn.closest('.chatbot-msg__content')?.querySelector('.chatbot-msg__bubble');
+        if (bubble) {
+          navigator.clipboard.writeText(bubble.textContent || '').then(() => {
+            showToast('Copied to clipboard');
+          }).catch(() => {
+            showToast('Failed to copy');
+          });
+        }
+        analytics.track('copy_message');
+      } else if (action === 'like') {
+        btn.classList.toggle('liked');
+        // Remove dislike if present
+        const dislikeBtn = btn.parentElement?.querySelector('[data-action="dislike"]');
+        if (dislikeBtn) dislikeBtn.classList.remove('disliked');
+        showToast('Feedback recorded — Thanks!');
+        analytics.track('like_message');
+      } else if (action === 'dislike') {
+        btn.classList.toggle('disliked');
+        // Remove like if present
+        const likeBtn = btn.parentElement?.querySelector('[data-action="like"]');
+        if (likeBtn) likeBtn.classList.remove('liked');
+        showToast('Feedback recorded');
+        analytics.track('dislike_message');
+      }
+    });
+
+    // Escape key to close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        closeChat();
+      }
+    });
+
+    // ===== Initialize =====
+    addBotMessage(WELCOME_MSG);
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChatbot);
+  } else {
+    initChatbot();
+  }
+</script>
